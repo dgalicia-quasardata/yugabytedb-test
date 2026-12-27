@@ -22,18 +22,18 @@ cassandra-driver 4.10.0 clients don't recover after an all-hosts-down outage (Yu
 ## Production symptom - where the issue came from
 
 - A long-running Node.js service uses `cassandra.Client` against a 2-node YugabyteDB cluster
-  (`192.168.25.47`, `192.168.25.48`).
+  (`192.168.1.101`, `192.168.1.102`).
 - Every few weeks or months, both nodes briefly refuse connections or time out. After YugabyteDB recovers,
   some clients **never reconnect**. Queries keep failing until the process restarts
   (`systemctl restart`).
-- Raising timeouts (below) made it happen less often, but it still happens.
+- Raising timeouts made it happen less often, but it still happens.
 
 Log excerpt (driver `log` events, re-printed by the app with a `[ycql:<region>:<keyspace>]` prefix):
 
 ```
-warning Connection: There was an error when trying to connect to the host 192.168.25.48:9042 DriverError: Connection timeout
-warning Connection: There was an error when trying to connect to the host 192.168.25.47:9042 Error: connect ECONNREFUSED 192.168.25.47:9042
-error ControlConnection: ControlConnection failed to acquire a connection NoHostAvailableError: All host(s) tried for query failed. First host tried, 192.168.25.48:9042: Error: connect ECONNREFUSED ...
+warning Connection: There was an error when trying to connect to the host 192.168.1.102:9042 DriverError: Connection timeout
+warning Connection: There was an error when trying to connect to the host 192.168.1.101:9042 Error: connect ECONNREFUSED 192.168.1.101:9042
+error ControlConnection: ControlConnection failed to acquire a connection NoHostAvailableError: All host(s) tried for query failed. First host tried, 192.168.1.102:9042: Error: connect ECONNREFUSED ...
     at ControlConnection._borrowFirstConnection (lib/control-connection.js:309:15)
     at async ControlConnection._initializeConnection (lib/control-connection.js:528:7)
     at async ControlConnection._refreshControlConnection (lib/control-connection.js:443:9)
