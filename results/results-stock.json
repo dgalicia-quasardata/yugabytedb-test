@@ -1,0 +1,25 @@
+{
+  "variant": "stock",
+  "driver": {
+    "variant": "stock",
+    "dir": "/home/user1/VSCodeProjects/yugabytedb-test/node_modules/cassandra-driver",
+    "version": "4.10.0",
+    "gitDescribe": null,
+    "gitCommits": []
+  },
+  "startedAt": "2026-12-27T07:23:51.442Z",
+  "durationS": 0.5,
+  "status": "FATAL error, run aborted",
+  "exitCode": 2,
+  "fatal": "NoHostAvailableError: All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16)\n    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17) {\n  errno: -111,\n  code: 'ECONNREFUSED',\n  syscall: 'connect',\n  address: '127.0.0.101',\n  port: 9042\n}. See innerErrors.\n    at ControlConnection._borrowFirstConnection (/home/user1/VSCodeProjects/yugabytedb-test/node_modules/cassandra-driver/lib/control-connection.js:309:15)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async ControlConnection._initializeConnection (/home/user1/VSCodeProjects/yugabytedb-test/node_modules/cassandra-driver/lib/control-connection.js:528:7)\n    at async ControlConnection.init (/home/user1/VSCodeProjects/yugabytedb-test/node_modules/cassandra-driver/lib/control-connection.js:214:5)\n    at async Client._connect (/home/user1/VSCodeProjects/yugabytedb-test/node_modules/cassandra-driver/lib/client.js:515:5)\n    at async Client._execute (/home/user1/VSCodeProjects/yugabytedb-test/node_modules/cassandra-driver/lib/client.js:1002:5)\n    at async main (/home/user1/VSCodeProjects/yugabytedb-test/test.ts:504:18)",
+  "checks": [],
+  "notes": [],
+  "fallbackRecoveries": 0,
+  "stillAlive": false,
+  "cycles": [],
+  "baseline": null,
+  "after": null,
+  "refreshErrors": [],
+  "resultsFile": "results-stock.md",
+  "logFile": "results-stock.console-output.log"
+}

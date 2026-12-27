@@ -1,0 +1,39 @@
+[+0.002s] node v24.18.0, Linux 6.19.3-edge-rockchip64, DRIVER=stock (/home/user1/VSCodeProjects/yugabytedb-test/node_modules/cassandra-driver)
+[+0.194s] cassandra-driver 4.10.0 from /home/user1/VSCodeProjects/yugabytedb-test/node_modules/cassandra-driver
+[+0.483s] yugabyted version for 127.0.0.101:
+----------------------------------------------------------------------
+|                              Version                               |
+----------------------------------------------------------------------
+| Version        : 2026.1.3.3-b3                                     |
+| Build Time     : 15 Dec 2026 01:09:54 UTC                          |
+| Build Hash     : 5106bb324548a81ee3df3bbc939a70bc20e77e88          |
+----------------------------------------------------------------------
+[+0.500s] FATAL NoHostAvailableError: All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+    at ControlConnection._borrowFirstConnection (/home/user1/VSCodeProjects/yugabytedb-test/node_modules/cassandra-driver/lib/control-connection.js:309:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async ControlConnection._initializeConnection (/home/user1/VSCodeProjects/yugabytedb-test/node_modules/cassandra-driver/lib/control-connection.js:528:7)
+    at async ControlConnection.init (/home/user1/VSCodeProjects/yugabytedb-test/node_modules/cassandra-driver/lib/control-connection.js:214:5)
+    at async Client._connect (/home/user1/VSCodeProjects/yugabytedb-test/node_modules/cassandra-driver/lib/client.js:515:5)
+    at async Client._execute (/home/user1/VSCodeProjects/yugabytedb-test/node_modules/cassandra-driver/lib/client.js:1002:5)
+    at async main (/home/user1/VSCodeProjects/yugabytedb-test/test.ts:504:18) {
+  info: 'Represents an error when a query cannot be performed because no host is available or could be reached by the driver.',
+  innerErrors: {
+    '127.0.0.101:9042': Error: connect ECONNREFUSED 127.0.0.101:9042
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16)
+        at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17) {
+      errno: -111,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.101',
+      port: 9042
+    }
+  }
+}
