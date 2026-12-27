@@ -46,7 +46,7 @@ The stack trace shows the failure is on the **fallback path**
 
 ## Client options
 
-Options used by the Client in `test.ts`:
+The database Client in `test.ts` uses the following options:
 
 ```js
 new Client({
@@ -57,7 +57,7 @@ new Client({
 })
 ```
 
-`keyspace`, `pooling` and `socketOptions` are left at driver defaults. Queries use the qualified name `test.kv`.
+The Client uses the `test` keyspace to create key-value records in the `kv` database table.
 
 ## Terms: pools and the control connection
 
