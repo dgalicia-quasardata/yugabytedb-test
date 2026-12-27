@@ -1,0 +1,22 @@
+{
+    "servers": [
+        {
+            "yugabyted_path": "~/yugabyte/bin/yugabyted",
+            "advertise_address": "127.0.0.101",
+            "port": 9042,
+            "base_dir": "./database1"
+        },
+        {
+            "yugabyted_path": "~/yugabyte/bin/yugabyted",
+            "advertise_address": "127.0.0.102",
+            "port": 9042,
+            "base_dir": "./database2"
+        },
+        {
+            "yugabyted_path": "~/yugabyte/bin/yugabyted",
+            "advertise_address": "127.0.0.103",
+            "port": 9042,
+            "base_dir": "./database3"
+        }
+    ]
+}

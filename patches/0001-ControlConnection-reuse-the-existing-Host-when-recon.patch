@@ -1,0 +1,52 @@
+From 36233a649d1012365b5f82b500fbc983a738e7bd Mon Sep 17 00:00:00 2001
+From: David Galicia <dgalicia@quasardata.com>
+Date: Tue, 15 Dec 2026 12:15:54 -0600
+Subject: [PATCH 1/4] ControlConnection: reuse the existing Host when
+ reconnecting through _initializeConnection
+
+When all hosts are DOWN, _refreshControlConnection() falls back to
+_initializeConnection() (NODEJS-632). _setLocalInfo(initializing=true) then
+created a new Host for an endpoint that was already in the HostMap. The
+replaced Host was never shut down, so its pool kept reconnecting and its
+sockets survived Client#shutdown().
+
+Reuse the existing Host once the ControlConnection is initialized, and call
+checkIsUp() so the Host pool reconnects (and re-prepares) immediately.
+---
+ lib/control-connection.js | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
+
+diff --git a/lib/control-connection.js b/lib/control-connection.js
+index fd70752..1a5cc4b 100644
+--- a/lib/control-connection.js
++++ b/lib/control-connection.js
+@@ -547,6 +547,12 @@ class ControlConnection extends events.EventEmitter {
+     // The healthy connection used to initialize should be part of the Host pool
+     this.host.pool.addExistingConnection(this.connection);
+ 
++    if (!this.host.isUp()) {
++      // When reconnecting with a reused Host that is DOWN, reconnect its pool now: that re-prepares the queries and
++      // marks the Host as UP, instead of waiting for the next scheduled pool reconnection attempt.
++      this.host.checkIsUp();
++    }
++
+     this.initialized = true;
+     this._setHealthListeners(this.host, this.connection);
+     this.log('info', `ControlConnection connected to ${this.connection.endpointFriendlyName}`);
+@@ -746,7 +752,12 @@ class ControlConnection extends events.EventEmitter {
+       ? c.endpoint
+       : `${row['rpc_address']}:${this.options.protocolOptions.port}`;
+ 
+-    if (initializing) {
++    if (initializing && this.initialized && this.hosts.get(endpoint)) {
++      // Reconnecting through _initializeConnection() (all hosts were DOWN): reuse the existing Host. Replacing it
++      // would leave the previous Host and its connection pool running, as nothing shuts it down.
++      localHost = this.hosts.get(endpoint);
++      this.log('info', `Reusing host ${endpoint}`);
++    } else if (initializing) {
+       localHost = new Host(endpoint, this.protocolVersion, this.options, this.metadata);
+       this.hosts.set(endpoint, localHost);
+       this.log('info', `Adding host ${endpoint}`);
+-- 
+2.47.3
+

@@ -1,0 +1,226 @@
+From b7081934e7dcb13f822b9dda38761350b09c4302 Mon Sep 17 00:00:00 2001
+From: David Galicia <dgalicia@quasardata.com>
+Date: Tue, 15 Dec 2026 12:44:05 -0600
+Subject: [PATCH 3/4] ControlConnection: run one _refresh() at a time and
+ always reschedule on failure
+
+Several _refresh() calls could run concurrently (for example with duplicated
+health listeners). Each one starts by resetting this.host and this.connection,
+so a refresh could lose the connection of another one, and the second catch
+block then threw a TypeError reading this.connection.endpoint. _refresh() runs
+through promiseUtils.toBackground(), so that rejection was discarded and the
+loop stopped without scheduling a new reconnection.
+
+- _refresh() is single-flight: a refresh requested while one is running runs
+  again after it finishes.
+- The metadata retry loops instead of recursing and uses a local reference to
+  the connection.
+- Only one reconnection timer exists; it is cleared on shutdown().
+- Unexpected errors are logged and a reconnection is scheduled.
+---
+ lib/control-connection.js | 151 +++++++++++++++++++++++++++-----------
+ 1 file changed, 108 insertions(+), 43 deletions(-)
+
+diff --git a/lib/control-connection.js b/lib/control-connection.js
+index 39787d9..f46833f 100644
+--- a/lib/control-connection.js
++++ b/lib/control-connection.js
+@@ -90,6 +90,10 @@ class ControlConnection extends events.EventEmitter {
+     this._isShuttingDown = false;
+     // Removes the health listeners added by the last _setHealthListeners() call
+     this._removeHealthListeners = null;
++    // _refresh() state: only one refresh runs at a time, with at most one scheduled reconnection
++    this._refreshing = false;
++    this._refreshRequested = false;
++    this._reconnectTimeout = null;
+ 
+     // Reference to the encoder of the last valid connection
+     this._encoder = null;
+@@ -469,7 +473,10 @@ class ControlConnection extends events.EventEmitter {
+    * <p>When it fails obtaining a connection and there aren't any more hosts, it schedules reconnection.</p>
+    * <p>When it fails obtaining the metadata, it marks connection and/or host unusable and retries using the same
+    * iterator from query plan / host list</p>
++   * <p>Only one refresh runs at a time. A refresh requested while another one is running runs once the current one
++   * finishes. It never rejects: unexpected errors are logged and a reconnection is scheduled.</p>
+    * @param {Iterator<Host>} [hostIterator]
++   * @returns {Promise<void>}
+    */
+   async _refresh(hostIterator) {
+     if (this._isShuttingDown) {
+@@ -477,65 +484,121 @@ class ControlConnection extends events.EventEmitter {
+       return;
+     }
+ 
+-    // Reset host and connection
+-    this.host = null;
+-    this.connection = null;
+-    let initialized;
++    if (this._refreshing) {
++      // Concurrent refreshes would reset and overwrite each other's host and connection
++      this.log('info', 'The ControlConnection is already being refreshed, refreshing again afterwards');
++      this._refreshRequested = true;
++      return;
++    }
+ 
+-    try {
+-      if (!hostIterator) {
+-        this.log('info', 'Trying to acquire a connection to a new host');
+-        this._triedHosts = {};
+-        hostIterator = await promiseUtils.newQueryPlan(this._profileManager.getDefaultLoadBalancing(), null, null);
+-      }
++    this._refreshing = true;
++    this._refreshRequested = false;
++    clearTimeout(this._reconnectTimeout);
++    this._reconnectTimeout = null;
++    let error = null;
+ 
+-      initialized = await this._refreshControlConnection(hostIterator);
++    try {
++      await this._refreshOnce(hostIterator);
+     } catch (err) {
+-      // There was a failure obtaining a connection or during metadata retrieval
+-      this.log('error', 'ControlConnection failed to acquire a connection', err);
+-
+-      if (!this._isShuttingDown) {
+-        const delay = this._reconnectionSchedule.next().value;
+-        this.log('warning', `ControlConnection could not reconnect, scheduling reconnection in ${delay}ms`);
+-        setTimeout(() => this._refresh(), delay);
+-        this.emit('newConnection', err);
+-      }
++      error = err;
++    } finally {
++      this._refreshing = false;
++    }
+ 
+-      return;
++    if (error) {
++      this.log('error', 'ControlConnection refresh failed unexpectedly', error);
++      this._scheduleReconnection(error);
++    } else if (this._refreshRequested && !this._reconnectTimeout && !this._isShuttingDown) {
++      promiseUtils.toBackground(this._refresh());
+     }
++  }
+ 
+-    if (initialized) {
+-      // Hosts, connection events and health listeners are already set up: doing it again would register the
+-      // health listeners and the connection event handlers twice
+-      this._reconnectionSchedule = this._reconnectionPolicy.newSchedule();
+-      this.emit('newConnection', null, this.connection, this.host);
+-      this.log('info', 'ControlConnection connected to ' + this.connection.endpointFriendlyName + ' and up to date');
++  /**
++   * Schedules a new _refresh() call according to the reconnection policy, replacing a previously scheduled one.
++   * @param {Error} err
++   * @private
++   */
++  _scheduleReconnection(err) {
++    if (this._isShuttingDown) {
+       return;
+     }
+ 
+-    this.log('info',`ControlConnection connected to ${this.connection.endpointFriendlyName}`);
++    const delay = this._reconnectionSchedule.next().value;
++    this.log('warning', 'ControlConnection could not reconnect, scheduling reconnection in ' + delay + 'ms');
++    clearTimeout(this._reconnectTimeout);
++    this._reconnectTimeout = setTimeout(() => {
++      this._reconnectTimeout = null;
++      promiseUtils.toBackground(this._refresh());
++    }, delay);
++    this.emit('newConnection', err);
++  }
+ 
+-    try {
+-      await this._refreshHosts(false, true);
++  /**
++   * The body of _refresh(), retrying with the same query plan when the metadata retrieval fails.
++   * @param {Iterator<Host>} [hostIterator]
++   * @returns {Promise<void>}
++   * @private
++   */
++  async _refreshOnce(hostIterator) {
++    while (!this._isShuttingDown) {
++      // Reset host and connection
++      this.host = null;
++      this.connection = null;
++      let initialized;
+ 
+-      await this._registerToConnectionEvents();
+-    } catch (err) {
+-      this.log('error', 'ControlConnection failed to retrieve topology and keyspaces information', err);
+-      this._triedHosts[this.connection.endpoint] = err;
++      try {
++        if (!hostIterator) {
++          this.log('info', 'Trying to acquire a connection to a new host');
++          this._triedHosts = {};
++          hostIterator = await promiseUtils.newQueryPlan(this._profileManager.getDefaultLoadBalancing(), null, null);
++        }
+ 
+-      if (err.isSocketError && this.host) {
+-        this.host.removeFromPool(this.connection);
++        initialized = await this._refreshControlConnection(hostIterator);
++      } catch (err) {
++        // There was a failure obtaining a connection or during metadata retrieval
++        this.log('error', 'ControlConnection failed to acquire a connection', err);
++        this._scheduleReconnection(err);
++        return;
+       }
+ 
+-      // Retry the whole thing with the same query plan
+-      return await this._refresh(hostIterator);
+-    }
++      const connection = this.connection;
+ 
+-    this._reconnectionSchedule = this._reconnectionPolicy.newSchedule();
+-    this._setHealthListeners(this.host, this.connection);
+-    this.emit('newConnection', null, this.connection, this.host);
++      if (initialized) {
++        // Hosts, connection events and health listeners are already set up: doing it again would register the
++        // health listeners and the connection event handlers twice
++        this._reconnectionSchedule = this._reconnectionPolicy.newSchedule();
++        this.emit('newConnection', null, connection, this.host);
++        this.log('info', 'ControlConnection connected to ' + connection.endpointFriendlyName + ' and up to date');
++        return;
++      }
++
++      this.log('info', 'ControlConnection connected to ' + connection.endpointFriendlyName);
++
++      try {
++        await this._refreshHosts(false, true);
++
++        await this._registerToConnectionEvents();
++      } catch (err) {
++        this.log('error', 'ControlConnection failed to retrieve topology and keyspaces information', err);
++        this._triedHosts[connection.endpoint] = err;
++
++        if (err.isSocketError && this.host) {
++          this.host.removeFromPool(connection);
++        }
++
++        // Retry the whole thing with the same query plan
++        continue;
++      }
++
++      this._reconnectionSchedule = this._reconnectionPolicy.newSchedule();
++      this._setHealthListeners(this.host, connection);
++      this.emit('newConnection', null, connection, this.host);
++
++      this.log('info', 'ControlConnection connected to ' + connection.endpointFriendlyName + ' and up to date');
++      return;
++    }
+ 
+-    this.log('info', `ControlConnection connected to ${this.connection.endpointFriendlyName} and up to date`);
++    this.log('info', 'The ControlConnection will not be refreshed as the Client is being shutdown');
+   }
+ 
+   /**
+@@ -1039,6 +1102,8 @@ class ControlConnection extends events.EventEmitter {
+     // Cancel timers
+     clearTimeout(this._topologyChangeTimeout);
+     clearTimeout(this._nodeStatusChangeTimeout);
++    clearTimeout(this._reconnectTimeout);
++    this._reconnectTimeout = null;
+   }
+ 
+   /**
+-- 
+2.47.3
+
