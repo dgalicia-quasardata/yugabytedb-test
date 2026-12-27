@@ -57,7 +57,7 @@ new Client({
 })
 ```
 
-The Client uses the `test` keyspace to create key-value records in the `kv` database table.
+The Client uses the `test` keyspace to create key-value records in a `kv` database table.
 
 ## Project terms
 
