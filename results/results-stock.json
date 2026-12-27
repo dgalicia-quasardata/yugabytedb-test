@@ -7,18 +7,121 @@
     "gitDescribe": null,
     "gitCommits": []
   },
-  "startedAt": "2026-12-27T07:23:51.442Z",
-  "durationS": 0.5,
-  "status": "FATAL error, run aborted",
-  "exitCode": 2,
-  "fatal": "NoHostAvailableError: All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16)\n    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17) {\n  errno: -111,\n  code: 'ECONNREFUSED',\n  syscall: 'connect',\n  address: '127.0.0.101',\n  port: 9042\n}. See innerErrors.\n    at ControlConnection._borrowFirstConnection (/home/user1/VSCodeProjects/yugabytedb-test/node_modules/cassandra-driver/lib/control-connection.js:309:15)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async ControlConnection._initializeConnection (/home/user1/VSCodeProjects/yugabytedb-test/node_modules/cassandra-driver/lib/control-connection.js:528:7)\n    at async ControlConnection.init (/home/user1/VSCodeProjects/yugabytedb-test/node_modules/cassandra-driver/lib/control-connection.js:214:5)\n    at async Client._connect (/home/user1/VSCodeProjects/yugabytedb-test/node_modules/cassandra-driver/lib/client.js:515:5)\n    at async Client._execute (/home/user1/VSCodeProjects/yugabytedb-test/node_modules/cassandra-driver/lib/client.js:1002:5)\n    at async main (/home/user1/VSCodeProjects/yugabytedb-test/test.ts:504:18)",
-  "checks": [],
+  "startedAt": "2026-12-27T08:01:12.096Z",
+  "durationS": 142.9,
+  "status": "6 of 9 issues REPRODUCED",
+  "exitCode": 1,
+  "fatal": null,
+  "checks": [
+    {
+      "name": "Host object replaced on reconnect; old Host pool not shut down (keeps reconnecting/connected)",
+      "hit": true
+    },
+    {
+      "name": "client.shutdown() leaves sockets/pools of replaced Hosts open",
+      "hit": true
+    },
+    {
+      "name": "ControlConnection health listeners registered more than once",
+      "hit": true
+    },
+    {
+      "name": "ControlConnection connection event handlers (topology/status/schema) registered more than once",
+      "hit": true
+    },
+    {
+      "name": "More than one concurrent ControlConnection reconnect loop",
+      "hit": true
+    },
+    {
+      "name": "ControlConnection._refresh() rejected (error discarded or unhandled)",
+      "hit": false
+    },
+    {
+      "name": "Client did not recover within 120 s after YugabyteDB restarted",
+      "hit": false
+    },
+    {
+      "name": "ControlConnection has no connection and no reconnect scheduled after recovery (defect C signature)",
+      "hit": false
+    },
+    {
+      "name": "Process does not exit by itself after client.shutdown() (still alive after 10 s)",
+      "hit": true
+    }
+  ],
   "notes": [],
-  "fallbackRecoveries": 0,
-  "stillAlive": false,
-  "cycles": [],
-  "baseline": null,
-  "after": null,
+  "fallbackRecoveries": 6,
+  "stillAlive": true,
+  "cycles": [
+    {
+      "cycle": 1,
+      "reconnectLoops": 0.9,
+      "fallbackAttempts": 17,
+      "fallbackRecoveries": 1,
+      "hostReplaced": true,
+      "socketCloseListeners": 3,
+      "downListeners": 3,
+      "eventListeners": 2,
+      "aliveOrphans": 1,
+      "sockets": 2,
+      "logLine": 268,
+      "queriesRecovered": true,
+      "recoveryMs": 2004,
+      "downLogLine": 213,
+      "controlConnectionLost": false
+    },
+    {
+      "cycle": 2,
+      "reconnectLoops": 1.9,
+      "fallbackAttempts": 34,
+      "fallbackRecoveries": 2,
+      "hostReplaced": true,
+      "socketCloseListeners": 6,
+      "downListeners": 5,
+      "eventListeners": 4,
+      "aliveOrphans": 2,
+      "sockets": 4,
+      "logLine": 748,
+      "queriesRecovered": true,
+      "recoveryMs": 2002,
+      "downLogLine": 646,
+      "controlConnectionLost": false
+    },
+    {
+      "cycle": 3,
+      "reconnectLoops": 3.7,
+      "fallbackAttempts": 68,
+      "fallbackRecoveries": 3,
+      "hostReplaced": true,
+      "socketCloseListeners": 10,
+      "downListeners": 8,
+      "eventListeners": 7,
+      "aliveOrphans": 3,
+      "sockets": 7,
+      "logLine": 1685,
+      "queriesRecovered": true,
+      "recoveryMs": 2003,
+      "downLogLine": 1495,
+      "controlConnectionLost": false
+    }
+  ],
+  "baseline": {
+    "socketCloseListeners": 2,
+    "downListeners": 2,
+    "eventListeners": 1,
+    "aliveOrphans": 0,
+    "sockets": 1,
+    "logLine": 20
+  },
+  "after": {
+    "socketCloseListeners": 10,
+    "downListeners": 8,
+    "eventListeners": 7,
+    "aliveOrphans": 3,
+    "sockets": 6,
+    "logLine": 1699
+  },
   "refreshErrors": [],
   "resultsFile": "results-stock.md",
   "logFile": "results-stock.console-output.log"

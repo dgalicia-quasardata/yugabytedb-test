@@ -1,38 +1,30 @@
 # cassandra-driver ControlConnection reconnect test: results (stock driver)
 
 - Driver: stock 4.10.0, unmodified npm package
-- Started: 2026-12-27T07:23:51.442Z
-- Duration: 0.5 s
-- Status: **FATAL error, run aborted**
+- Started: 2026-12-27T08:01:12.096Z
+- Duration: 142.9 s
+- Status: **6 of 9 issues REPRODUCED**
 - Full log: [results-stock.console-output.log](results-stock.console-output.log) (`Lnnn` links below point to lines in this log)
 
-## Fatal error
+## Checks
 
-See [L11](results-stock.console-output.log#L11).
-
-```
-NoHostAvailableError: All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
-    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16)
-    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17) {
-  errno: -111,
-  code: 'ECONNREFUSED',
-  syscall: 'connect',
-  address: '127.0.0.101',
-  port: 9042
-}. See innerErrors.
-    at ControlConnection._borrowFirstConnection (/home/user1/VSCodeProjects/yugabytedb-test/node_modules/cassandra-driver/lib/control-connection.js:309:15)
-    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
-    at async ControlConnection._initializeConnection (/home/user1/VSCodeProjects/yugabytedb-test/node_modules/cassandra-driver/lib/control-connection.js:528:7)
-    at async ControlConnection.init (/home/user1/VSCodeProjects/yugabytedb-test/node_modules/cassandra-driver/lib/control-connection.js:214:5)
-    at async Client._connect (/home/user1/VSCodeProjects/yugabytedb-test/node_modules/cassandra-driver/lib/client.js:515:5)
-    at async Client._execute (/home/user1/VSCodeProjects/yugabytedb-test/node_modules/cassandra-driver/lib/client.js:1002:5)
-    at async main (/home/user1/VSCodeProjects/yugabytedb-test/test.ts:504:18)
-```
+| Result | Check |
+| --- | --- |
+| **REPRODUCED** | Host object replaced on reconnect; old Host pool not shut down (keeps reconnecting/connected) |
+| **REPRODUCED** | client.shutdown() leaves sockets/pools of replaced Hosts open |
+| **REPRODUCED** | ControlConnection health listeners registered more than once |
+| **REPRODUCED** | ControlConnection connection event handlers (topology/status/schema) registered more than once |
+| **REPRODUCED** | More than one concurrent ControlConnection reconnect loop |
+| not seen | ControlConnection._refresh() rejected (error discarded or unhandled) |
+| not seen | Client did not recover within 120 s after YugabyteDB restarted |
+| not seen | ControlConnection has no connection and no reconnect scheduled after recovery (defect C signature) |
+| **REPRODUCED** | Process does not exit by itself after client.shutdown() (still alive after 10 s) |
 
 ## Process exit
 
-Exit code: 2
+Exit code: 1 (at least one issue reproduced)
 
+**Process still alive 10 s after client.shutdown()**, forced exit ([L1730](results-stock.console-output.log#L1730)). Active resources: `["TTYWrap","TTYWrap","TCPSocketWrap","TCPSocketWrap","TCPSocketWrap","TCPSocketWrap","TCPSocketWrap","TCPSocketWrap","Timeout","Timeout","Timeout","Timeout","Timeout","Timeout","Timeout","Timeout","Timeout"]`
 
 ## Cycles
 
@@ -40,12 +32,16 @@ Exit code: 2
 
 | Cycle | Reconnect loops (expected 1) | Fallback attempts | Fallback recoveries | Host replaced | Alive replaced Hosts | 'socketClose' listeners | 'down' listeners | Event handlers | Open sockets | Recovered after | Log (down / up) |
 | ---: | ---: | ---: | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| - | | | | | | | | | | | |
+| 1 | 0.9 | 17 | 1 | yes | 1 | 3 | 3 | 2 | 2 | 2004 ms | [L213](results-stock.console-output.log#L213) / [L268](results-stock.console-output.log#L268) |
+| 2 | 1.9 | 34 | 2 | yes | 2 | 6 | 5 | 4 | 4 | 2002 ms | [L646](results-stock.console-output.log#L646) / [L748](results-stock.console-output.log#L748) |
+| 3 | 3.7 | 68 | 3 | yes | 3 | 10 | 8 | 7 | 7 | 2003 ms | [L1495](results-stock.console-output.log#L1495) / [L1685](results-stock.console-output.log#L1685) |
 
 ## Snapshots
 
 | Snapshot | 'socketClose' listeners | 'down' listeners | Event handlers | Alive replaced Hosts | Open sockets | Log |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| baseline (connected) | 2 | 2 | 1 | 0 | 1 | [L20](results-stock.console-output.log#L20) |
+| after client.shutdown() | 10 | 8 | 7 | 3 | 6 | [L1699](results-stock.console-output.log#L1699) |
 
 ## ControlConnection._refresh() rejections / unhandled rejections
 
@@ -75,6 +71,8 @@ None.
 | Settle time after recovery | 10000 ms |
 | Prepared statements in the workload | 500 |
 | rePrepareOnUp | true |
+| YCQL release_version | 3.9-SNAPSHOT |
+| YCQL data_center | datacenter1 |
 
 yugabyted version:
 

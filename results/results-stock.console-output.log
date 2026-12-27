@@ -1,6 +1,6 @@
 [+0.002s] node v24.18.0, Linux 6.19.3-edge-rockchip64, DRIVER=stock (/home/user1/VSCodeProjects/yugabytedb-test/node_modules/cassandra-driver)
-[+0.194s] cassandra-driver 4.10.0 from /home/user1/VSCodeProjects/yugabytedb-test/node_modules/cassandra-driver
-[+0.483s] yugabyted version for 127.0.0.101:
+[+0.146s] cassandra-driver 4.10.0 from /home/user1/VSCodeProjects/yugabytedb-test/node_modules/cassandra-driver
+[+0.439s] yugabyted version for 127.0.0.101:
 ----------------------------------------------------------------------
 |                              Version                               |
 ----------------------------------------------------------------------
@@ -8,32 +8,1724 @@
 | Build Time     : 15 Dec 2026 01:09:54 UTC                          |
 | Build Hash     : 5106bb324548a81ee3df3bbc939a70bc20e77e88          |
 ----------------------------------------------------------------------
-[+0.500s] FATAL NoHostAvailableError: All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
-    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16)
-    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17) {
+[+0.626s] YCQL release_version=3.9-SNAPSHOT data_center=datacenter1
+[+0.627s] driver info Client: Connecting to cluster using 'Apache Cassandra Node.js Driver' version 4.10.0
+[+0.631s] driver info ControlConnection: Getting first connection
+[+0.636s] driver info ControlConnection: ControlConnection using protocol version 0x4, connected to 127.0.0.101:9042
+[+0.636s] driver info ControlConnection: Refreshing local and peers info
+[+0.638s] driver info ControlConnection: Adding host 127.0.0.101:9042
+[+0.639s] driver info ControlConnection: Local info retrieved
+[+0.640s] driver info ControlConnection: Peers info retrieved
+[+0.643s] driver info ControlConnection: ControlConnection connected to 127.0.0.101:9042
+[+1.273s] --- baseline (connected)
+[+1.274s]     client.hosts: Host#1 127.0.0.101:9042 up=true connections=1 reconnectScheduled=false poolClosing=false
+[+1.274s]     ControlConnection host=Host#1 connection=127.0.0.101:9042
+[+1.274s]     listeners: 'socketClose' on CC connection=2, 'down' on CC host=2
+[+1.274s]     open TCP sockets to :127.0.0.101:9042 = 1; queries ok=0 failed=0
+[+1.274s]     connection event handlers (nodeTopologyChange) on CC connection=1
+[+1.274s] ================ cycle 1/3: stopping YugabyteDB
+[+1.274s] $ /home/user1/yugabyte/bin/yugabyted stop --base_dir=/home/user1/VSCodeProjects/yugabytedb-test/database1
+[+1.553s] driver warning Host: Host 127.0.0.101:9042 considered as DOWN. Reconnection delay 2000ms.
+[+1.553s] driver warning ControlConnection: Host 127.0.0.101:9042 used by the ControlConnection DOWN, connection to 127.0.0.101:9042 will not longer be used
+[+1.554s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+1.554s] event hostDown Host#1 127.0.0.101:9042
+[+1.554s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+1.555s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+1.555s] driver info ControlConnection: Getting first connection
+[+1.557s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
   errno: -111,
   code: 'ECONNREFUSED',
   syscall: 'connect',
   address: '127.0.0.101',
   port: 9042
 }. See innerErrors.
-    at ControlConnection._borrowFirstConnection (/home/user1/VSCodeProjects/yugabytedb-test/node_modules/cassandra-driver/lib/control-connection.js:309:15)
-    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
-    at async ControlConnection._initializeConnection (/home/user1/VSCodeProjects/yugabytedb-test/node_modules/cassandra-driver/lib/control-connection.js:528:7)
-    at async ControlConnection.init (/home/user1/VSCodeProjects/yugabytedb-test/node_modules/cassandra-driver/lib/control-connection.js:214:5)
-    at async Client._connect (/home/user1/VSCodeProjects/yugabytedb-test/node_modules/cassandra-driver/lib/client.js:515:5)
-    at async Client._execute (/home/user1/VSCodeProjects/yugabytedb-test/node_modules/cassandra-driver/lib/client.js:1002:5)
-    at async main (/home/user1/VSCodeProjects/yugabytedb-test/test.ts:504:18) {
-  info: 'Represents an error when a query cannot be performed because no host is available or could be reached by the driver.',
-  innerErrors: {
-    '127.0.0.101:9042': Error: connect ECONNREFUSED 127.0.0.101:9042
-        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16)
-        at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17) {
-      errno: -111,
-      code: 'ECONNREFUSED',
-      syscall: 'connect',
-      address: '127.0.0.101',
-      port: 9042
-    }
-  }
-}
+[+1.557s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+3.557s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+3.557s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+3.558s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+3.558s] driver info ControlConnection: Getting first connection
+[+3.559s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+3.559s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+5.558s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+5.559s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+5.559s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+5.559s] driver info ControlConnection: Getting first connection
+[+5.561s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+5.561s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+7.562s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+7.562s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+7.562s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+7.563s] driver info ControlConnection: Getting first connection
+[+7.564s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+7.564s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+9.564s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+9.564s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+9.565s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+9.565s] driver info ControlConnection: Getting first connection
+[+9.565s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+9.566s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+11.565s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+11.566s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+11.566s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+11.566s] driver info ControlConnection: Getting first connection
+[+11.567s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+11.567s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+13.568s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+13.569s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+13.569s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+13.569s] driver info ControlConnection: Getting first connection
+[+13.571s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+13.571s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+15.571s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+15.572s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+15.572s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+15.572s] driver info ControlConnection: Getting first connection
+[+15.574s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+15.574s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+17.575s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+17.576s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+17.576s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+17.576s] driver info ControlConnection: Getting first connection
+[+17.578s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+17.579s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+19.579s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+19.580s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+19.580s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+19.581s] driver info ControlConnection: Getting first connection
+[+19.583s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+19.584s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+21.585s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+21.585s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+21.586s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+21.586s] driver info ControlConnection: Getting first connection
+[+21.588s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+21.588s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+23.588s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+23.589s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+23.589s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+23.589s] driver info ControlConnection: Getting first connection
+[+23.590s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+23.590s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+25.590s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+25.591s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+25.592s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+25.593s] driver info ControlConnection: Getting first connection
+[+25.597s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+25.598s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+27.599s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+27.599s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+27.599s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+27.599s] driver info ControlConnection: Getting first connection
+[+27.600s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+27.600s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+28.962s] --- cycle 1: database down
+[+28.963s]     client.hosts: Host#1 127.0.0.101:9042 up=false connections=0 reconnectScheduled=true poolClosing=false
+[+28.963s]     ControlConnection host=null connection=null
+[+28.963s]     listeners: 'socketClose' on CC connection=null, 'down' on CC host=null
+[+28.963s]     open TCP sockets to :127.0.0.101:9042 = 0; queries ok=0 failed=27 (last: NoHostAvailableError: All host(s) tried for query failed.)
+[+28.963s]     connection event handlers (nodeTopologyChange) on CC connection=null
+[+28.963s]     ControlConnection reconnect attempts in 15000 ms: 7 => ~0.9 concurrent reconnect loop(s) (expected: 1)
+[+28.964s] ================ cycle 1/3: starting YugabyteDB
+[+28.964s] $ /home/user1/yugabyte/bin/yugabyted start --base_dir=/home/user1/VSCodeProjects/yugabytedb-test/database1
+[+29.600s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+29.601s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+29.601s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+29.601s] driver info ControlConnection: Getting first connection
+[+29.602s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+29.602s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+31.602s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+31.603s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+31.603s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+31.603s] driver info ControlConnection: Getting first connection
+[+31.605s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+31.606s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+33.582s] driver info Host: Re-preparing all queries on host 127.0.0.101:9042 before setting it as UP
+[+33.605s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+33.605s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+33.606s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+33.606s] driver info ControlConnection: Getting first connection
+[+33.617s] driver info ControlConnection: ControlConnection using protocol version 0x4, connected to 127.0.0.101:9042
+[+33.618s] driver info ControlConnection: Refreshing local and peers info
+[+33.622s] event hostRemove Host#1 127.0.0.101:9042 -> replaced by Host#2; old Host pool closing=false
+[+33.622s] event hostAdd Host#2 127.0.0.101:9042
+[+33.622s] driver info ControlConnection: Adding host 127.0.0.101:9042
+[+33.622s] driver info ControlConnection: Local info retrieved
+[+33.625s] driver info ControlConnection: Peers info retrieved
+[+33.626s] driver info ControlConnection: ControlConnection connected to 127.0.0.101:9042
+[+33.626s] ControlConnection recovered through _initializeConnection() (fallback recovery #1)
+[+33.626s] driver info ControlConnection: ControlConnection connected to 127.0.0.101:9042
+[+33.626s] driver info ControlConnection: Refreshing local and peers info
+[+33.629s] driver info ControlConnection: Local info retrieved
+[+33.633s] driver info ControlConnection: Peers info retrieved
+[+33.635s] driver info ControlConnection: ControlConnection connected to 127.0.0.101:9042 and up to date
+[+33.771s] driver info Host: Setting host 127.0.0.101:9042 as UP
+[+43.980s] --- cycle 1: database up again (+10000 ms)
+[+43.980s]     client.hosts: Host#2 127.0.0.101:9042 up=true connections=1 reconnectScheduled=false poolClosing=false
+[+43.981s]     replaced    : Host#1 127.0.0.101:9042 up=true connections=1 reconnectScheduled=false poolClosing=false
+[+43.981s]     ControlConnection host=Host#2 connection=127.0.0.101:9042
+[+43.981s]     listeners: 'socketClose' on CC connection=3, 'down' on CC host=3
+[+43.981s]     open TCP sockets to :127.0.0.101:9042 = 2; queries ok=10 failed=5 (last: NoHostAvailableError: All host(s) tried for query failed.)
+[+43.981s]     connection event handlers (nodeTopologyChange) on CC connection=2
+[+43.981s] ================ cycle 2/3: stopping YugabyteDB
+[+43.981s] $ /home/user1/yugabyte/bin/yugabyted stop --base_dir=/home/user1/VSCodeProjects/yugabytedb-test/database1
+[+44.282s] driver warning ControlConnection: Connection to 127.0.0.101:9042 used by the ControlConnection was closed
+[+44.283s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+44.283s] driver warning ControlConnection: Connection to 127.0.0.101:9042 used by the ControlConnection was closed
+[+44.283s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+44.287s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+44.288s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+44.289s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+44.289s] driver info ControlConnection: Getting first connection
+[+44.291s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+44.291s] driver info ControlConnection: Getting first connection
+[+44.294s] driver warning Host: Host 127.0.0.101:9042 considered as DOWN. Reconnection delay 2000ms.
+[+44.297s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+44.298s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+44.299s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+44.300s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+46.284s] driver warning Host: Host 127.0.0.101:9042 considered as DOWN. Reconnection delay 2000ms.
+[+46.285s] event hostDown Host#2 127.0.0.101:9042
+[+46.297s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+46.298s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+46.298s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+46.298s] driver info ControlConnection: Getting first connection
+[+46.300s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+46.300s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+46.300s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+46.300s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+46.301s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+46.301s] driver info ControlConnection: Getting first connection
+[+46.302s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+46.302s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+48.301s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+48.301s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+48.301s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+48.301s] driver info ControlConnection: Getting first connection
+[+48.302s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+48.302s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+48.302s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+48.302s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+48.302s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+48.302s] driver info ControlConnection: Getting first connection
+[+48.303s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+48.303s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+50.303s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+50.303s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+50.303s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+50.303s] driver info ControlConnection: Getting first connection
+[+50.305s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+50.305s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+50.305s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+50.305s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+50.306s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+50.306s] driver info ControlConnection: Getting first connection
+[+50.309s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+50.309s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+52.306s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+52.307s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+52.307s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+52.307s] driver info ControlConnection: Getting first connection
+[+52.309s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+52.309s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+52.310s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+52.310s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+52.310s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+52.310s] driver info ControlConnection: Getting first connection
+[+52.312s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+52.312s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+54.309s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+54.310s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+54.310s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+54.310s] driver info ControlConnection: Getting first connection
+[+54.311s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+54.311s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+54.312s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+54.312s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+54.312s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+54.312s] driver info ControlConnection: Getting first connection
+[+54.313s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+54.313s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+56.311s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+56.312s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+56.312s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+56.312s] driver info ControlConnection: Getting first connection
+[+56.314s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+56.314s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+56.314s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+56.314s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+56.314s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+56.314s] driver info ControlConnection: Getting first connection
+[+56.316s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+56.316s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+58.314s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+58.315s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+58.315s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+58.315s] driver info ControlConnection: Getting first connection
+[+58.317s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+58.317s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+58.318s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+58.318s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+58.318s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+58.318s] driver info ControlConnection: Getting first connection
+[+58.319s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+58.319s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+60.318s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+60.318s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+60.318s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+60.319s] driver info ControlConnection: Getting first connection
+[+60.320s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+60.321s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+60.321s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+60.321s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+60.321s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+60.321s] driver info ControlConnection: Getting first connection
+[+60.323s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+60.323s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+62.320s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+62.321s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+62.321s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+62.321s] driver info ControlConnection: Getting first connection
+[+62.323s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+62.323s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+62.323s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+62.323s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+62.323s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+62.323s] driver info ControlConnection: Getting first connection
+[+62.325s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+62.325s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+64.324s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+64.325s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+64.325s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+64.326s] driver info ControlConnection: Getting first connection
+[+64.335s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+64.336s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+64.336s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+64.337s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+64.338s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+64.338s] driver info ControlConnection: Getting first connection
+[+64.342s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+64.343s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+66.337s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+66.337s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+66.338s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+66.338s] driver info ControlConnection: Getting first connection
+[+66.340s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+66.340s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+66.343s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+66.344s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+66.344s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+66.344s] driver info ControlConnection: Getting first connection
+[+66.346s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+66.347s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+68.341s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+68.341s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+68.341s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+68.341s] driver info ControlConnection: Getting first connection
+[+68.342s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+68.342s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+68.346s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+68.346s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+68.346s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+68.346s] driver info ControlConnection: Getting first connection
+[+68.347s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+68.347s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+70.342s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+70.342s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+70.343s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+70.343s] driver info ControlConnection: Getting first connection
+[+70.344s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+70.344s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+70.347s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+70.348s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+70.348s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+70.348s] driver info ControlConnection: Getting first connection
+[+70.349s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+70.349s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+71.680s] --- cycle 2: database down
+[+71.680s]     client.hosts: Host#2 127.0.0.101:9042 up=false connections=0 reconnectScheduled=true poolClosing=false
+[+71.680s]     replaced    : Host#1 127.0.0.101:9042 up=false connections=0 reconnectScheduled=true poolClosing=false
+[+71.681s]     ControlConnection host=null connection=null
+[+71.681s]     listeners: 'socketClose' on CC connection=null, 'down' on CC host=null
+[+71.681s]     open TCP sockets to :127.0.0.101:9042 = 0; queries ok=0 failed=28 (last: NoHostAvailableError: All host(s) tried for query failed.)
+[+71.681s]     connection event handlers (nodeTopologyChange) on CC connection=null
+[+71.681s]     ControlConnection reconnect attempts in 15002 ms: 14 => ~1.9 concurrent reconnect loop(s) (expected: 1)
+[+71.681s] ================ cycle 2/3: starting YugabyteDB
+[+71.681s] $ /home/user1/yugabyte/bin/yugabyted start --base_dir=/home/user1/VSCodeProjects/yugabytedb-test/database1
+[+72.345s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+72.345s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+72.345s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+72.346s] driver info ControlConnection: Getting first connection
+[+72.347s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+72.347s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+72.350s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+72.350s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+72.350s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+72.350s] driver info ControlConnection: Getting first connection
+[+72.351s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+72.351s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+74.347s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+74.347s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+74.348s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+74.348s] driver info ControlConnection: Getting first connection
+[+74.350s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+74.350s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+74.352s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+74.352s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+74.352s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+74.352s] driver info ControlConnection: Getting first connection
+[+74.354s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+74.354s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+76.315s] driver info Host: Re-preparing all queries on host 127.0.0.101:9042 before setting it as UP
+[+76.317s] driver info Host: Re-preparing all queries on host 127.0.0.101:9042 before setting it as UP
+[+76.349s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+76.350s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+76.350s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+76.350s] driver info ControlConnection: Getting first connection
+[+76.354s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+76.355s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+76.355s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+76.355s] driver info ControlConnection: Getting first connection
+[+76.369s] driver info ControlConnection: ControlConnection using protocol version 0x4, connected to 127.0.0.101:9042
+[+76.370s] driver info ControlConnection: ControlConnection using protocol version 0x4, connected to 127.0.0.101:9042
+[+76.371s] driver info ControlConnection: Refreshing local and peers info
+[+76.373s] driver info ControlConnection: Refreshing local and peers info
+[+76.375s] event hostRemove Host#2 127.0.0.101:9042 -> replaced by Host#3; old Host pool closing=false
+[+76.376s] event hostAdd Host#3 127.0.0.101:9042
+[+76.376s] driver info ControlConnection: Adding host 127.0.0.101:9042
+[+76.376s] driver info ControlConnection: Local info retrieved
+[+76.376s] event hostRemove Host#3 127.0.0.101:9042 -> replaced by Host#4; old Host pool closing=false
+[+76.377s] event hostAdd Host#4 127.0.0.101:9042
+[+76.377s] driver info ControlConnection: Adding host 127.0.0.101:9042
+[+76.377s] driver info ControlConnection: Local info retrieved
+[+76.385s] driver info ControlConnection: Peers info retrieved
+[+76.386s] driver info ControlConnection: Peers info retrieved
+[+76.388s] driver info ControlConnection: ControlConnection connected to 127.0.0.101:9042
+[+76.389s] driver info ControlConnection: ControlConnection connected to 127.0.0.101:9042
+[+76.389s] ControlConnection recovered through _initializeConnection() (fallback recovery #2)
+[+76.389s] ControlConnection recovered through _initializeConnection() (fallback recovery #3)
+[+76.389s] driver info ControlConnection: ControlConnection connected to 127.0.0.101:9042
+[+76.389s] driver info ControlConnection: Refreshing local and peers info
+[+76.389s] driver info ControlConnection: ControlConnection connected to 127.0.0.101:9042
+[+76.390s] driver info ControlConnection: Refreshing local and peers info
+[+76.393s] driver info ControlConnection: Local info retrieved
+[+76.393s] driver info ControlConnection: Local info retrieved
+[+76.395s] driver info ControlConnection: Peers info retrieved
+[+76.395s] driver info ControlConnection: Peers info retrieved
+[+76.396s] driver info ControlConnection: ControlConnection connected to 127.0.0.101:9042 and up to date
+[+76.396s] driver info ControlConnection: ControlConnection connected to 127.0.0.101:9042 and up to date
+[+76.513s] driver info Host: Setting host 127.0.0.101:9042 as UP
+[+76.513s] driver info Host: Setting host 127.0.0.101:9042 as UP
+[+86.753s] --- cycle 2: database up again (+10000 ms)
+[+86.753s]     client.hosts: Host#4 127.0.0.101:9042 up=true connections=2 reconnectScheduled=false poolClosing=false
+[+86.754s]     replaced    : Host#1 127.0.0.101:9042 up=true connections=1 reconnectScheduled=false poolClosing=false
+[+86.754s]     replaced    : Host#2 127.0.0.101:9042 up=true connections=1 reconnectScheduled=false poolClosing=false
+[+86.754s]     replaced    : Host#3 127.0.0.101:9042 up=true connections=0 reconnectScheduled=false poolClosing=false
+[+86.754s]     ControlConnection host=Host#4 connection=127.0.0.101:9042
+[+86.754s]     listeners: 'socketClose' on CC connection=6, 'down' on CC host=5
+[+86.754s]     open TCP sockets to :127.0.0.101:9042 = 4; queries ok=10 failed=5 (last: NoHostAvailableError: All host(s) tried for query failed.)
+[+86.755s]     connection event handlers (nodeTopologyChange) on CC connection=4
+[+86.755s] ================ cycle 3/3: stopping YugabyteDB
+[+86.755s] $ /home/user1/yugabyte/bin/yugabyted stop --base_dir=/home/user1/VSCodeProjects/yugabytedb-test/database1
+[+87.172s] driver warning Host: Host 127.0.0.101:9042 considered as DOWN. Reconnection delay 2000ms.
+[+87.173s] driver warning Host: Host 127.0.0.101:9042 considered as DOWN. Reconnection delay 2000ms.
+[+87.175s] driver warning ControlConnection: Connection to 127.0.0.101:9042 used by the ControlConnection was closed
+[+87.175s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+87.175s] driver warning ControlConnection: Connection to 127.0.0.101:9042 used by the ControlConnection was closed
+[+87.175s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+87.176s] driver warning ControlConnection: Connection to 127.0.0.101:9042 used by the ControlConnection was closed
+[+87.176s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+87.176s] driver warning ControlConnection: Connection to 127.0.0.101:9042 used by the ControlConnection was closed
+[+87.176s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+87.177s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+87.178s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+87.179s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+87.180s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+87.180s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+87.180s] driver info ControlConnection: Getting first connection
+[+87.181s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+87.181s] driver info ControlConnection: Getting first connection
+[+87.182s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+87.182s] driver info ControlConnection: Getting first connection
+[+87.183s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+87.183s] driver info ControlConnection: Getting first connection
+[+87.186s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+87.187s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+87.188s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+87.188s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+87.189s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+87.189s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+87.190s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+87.190s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+89.177s] driver warning Host: Host 127.0.0.101:9042 considered as DOWN. Reconnection delay 2000ms.
+[+89.178s] event hostDown Host#4 127.0.0.101:9042
+[+89.187s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+89.188s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+89.188s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+89.188s] driver info ControlConnection: Getting first connection
+[+89.190s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+89.190s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+89.191s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+89.191s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+89.191s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+89.191s] driver info ControlConnection: Getting first connection
+[+89.192s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+89.192s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+89.193s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+89.193s] driver info ControlConnection: Getting first connection
+[+89.194s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+89.194s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+89.195s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+89.195s] driver info ControlConnection: Getting first connection
+[+89.197s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+89.198s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+89.199s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+89.199s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+89.200s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+89.201s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+91.190s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+91.191s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+91.191s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+91.191s] driver info ControlConnection: Getting first connection
+[+91.192s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+91.192s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+91.199s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+91.199s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+91.199s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+91.199s] driver info ControlConnection: Getting first connection
+[+91.201s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+91.201s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+91.201s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+91.201s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+91.202s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+91.202s] driver info ControlConnection: Getting first connection
+[+91.202s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+91.203s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+91.203s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+91.203s] driver info ControlConnection: Getting first connection
+[+91.204s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+91.204s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+91.205s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+91.205s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+93.193s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+93.193s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+93.193s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+93.193s] driver info ControlConnection: Getting first connection
+[+93.195s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+93.195s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+93.202s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+93.202s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+93.202s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+93.202s] driver info ControlConnection: Getting first connection
+[+93.203s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+93.203s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+93.205s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+93.205s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+93.205s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+93.205s] driver info ControlConnection: Getting first connection
+[+93.206s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+93.207s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+93.207s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+93.207s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+93.207s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+93.207s] driver info ControlConnection: Getting first connection
+[+93.208s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+93.208s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+95.195s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+95.195s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+95.195s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+95.196s] driver info ControlConnection: Getting first connection
+[+95.197s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+95.197s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+95.203s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+95.203s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+95.204s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+95.204s] driver info ControlConnection: Getting first connection
+[+95.205s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+95.205s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+95.206s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+95.207s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+95.207s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+95.207s] driver info ControlConnection: Getting first connection
+[+95.208s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+95.209s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+95.209s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+95.209s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+95.209s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+95.209s] driver info ControlConnection: Getting first connection
+[+95.211s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+95.211s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+97.197s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+97.198s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+97.198s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+97.199s] driver info ControlConnection: Getting first connection
+[+97.202s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+97.202s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+97.206s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+97.206s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+97.206s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+97.207s] driver info ControlConnection: Getting first connection
+[+97.209s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+97.209s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+97.209s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+97.210s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+97.210s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+97.210s] driver info ControlConnection: Getting first connection
+[+97.213s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+97.213s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+97.214s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+97.214s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+97.214s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+97.214s] driver info ControlConnection: Getting first connection
+[+97.216s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+97.216s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+99.202s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+99.203s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+99.203s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+99.203s] driver info ControlConnection: Getting first connection
+[+99.204s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+99.204s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+99.210s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+99.210s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+99.210s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+99.210s] driver info ControlConnection: Getting first connection
+[+99.211s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+99.211s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+99.213s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+99.213s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+99.214s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+99.214s] driver info ControlConnection: Getting first connection
+[+99.214s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+99.214s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+99.217s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+99.217s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+99.217s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+99.217s] driver info ControlConnection: Getting first connection
+[+99.218s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+99.218s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+101.204s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+101.204s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+101.205s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+101.205s] driver info ControlConnection: Getting first connection
+[+101.208s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+101.208s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+101.212s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+101.212s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+101.212s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+101.212s] driver info ControlConnection: Getting first connection
+[+101.214s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+101.214s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+101.215s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+101.215s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+101.215s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+101.215s] driver info ControlConnection: Getting first connection
+[+101.217s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+101.217s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+101.219s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+101.219s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+101.219s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+101.220s] driver info ControlConnection: Getting first connection
+[+101.221s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+101.221s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+103.208s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+103.209s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+103.209s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+103.209s] driver info ControlConnection: Getting first connection
+[+103.211s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+103.211s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+103.214s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+103.214s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+103.215s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+103.215s] driver info ControlConnection: Getting first connection
+[+103.216s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+103.216s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+103.217s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+103.218s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+103.218s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+103.218s] driver info ControlConnection: Getting first connection
+[+103.219s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+103.219s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+103.222s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+103.222s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+103.222s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+103.222s] driver info ControlConnection: Getting first connection
+[+103.225s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+103.225s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+105.211s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+105.212s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+105.212s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+105.212s] driver info ControlConnection: Getting first connection
+[+105.215s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+105.215s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+105.216s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+105.217s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+105.217s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+105.217s] driver info ControlConnection: Getting first connection
+[+105.219s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+105.219s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+105.219s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+105.219s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+105.219s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+105.220s] driver info ControlConnection: Getting first connection
+[+105.221s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+105.221s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+105.225s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+105.226s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+105.226s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+105.226s] driver info ControlConnection: Getting first connection
+[+105.228s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+105.229s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+107.215s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+107.216s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+107.216s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+107.216s] driver info ControlConnection: Getting first connection
+[+107.218s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+107.218s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+107.220s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+107.220s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+107.220s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+107.220s] driver info ControlConnection: Getting first connection
+[+107.222s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+107.222s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+107.222s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+107.222s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+107.222s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+107.222s] driver info ControlConnection: Getting first connection
+[+107.224s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+107.224s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+107.229s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+107.229s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+107.229s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+107.229s] driver info ControlConnection: Getting first connection
+[+107.231s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+107.231s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+109.219s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+109.219s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+109.219s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+109.219s] driver info ControlConnection: Getting first connection
+[+109.222s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+109.222s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+109.222s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+109.223s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+109.223s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+109.223s] driver info ControlConnection: Getting first connection
+[+109.224s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+109.224s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+109.225s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+109.225s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+109.225s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+109.225s] driver info ControlConnection: Getting first connection
+[+109.227s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+109.227s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+109.231s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+109.232s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+109.232s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+109.232s] driver info ControlConnection: Getting first connection
+[+109.234s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+109.234s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+111.223s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+111.224s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+111.224s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+111.224s] driver info ControlConnection: Getting first connection
+[+111.226s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+111.226s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+111.226s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+111.227s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+111.227s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+111.227s] driver info ControlConnection: Getting first connection
+[+111.228s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+111.229s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+111.229s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+111.229s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+111.229s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+111.229s] driver info ControlConnection: Getting first connection
+[+111.231s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+111.231s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+111.234s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+111.235s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+111.235s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+111.235s] driver info ControlConnection: Getting first connection
+[+111.237s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+111.237s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+113.227s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+113.227s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+113.227s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+113.227s] driver info ControlConnection: Getting first connection
+[+113.231s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+113.231s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+113.231s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+113.231s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+113.231s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+113.232s] driver info ControlConnection: Getting first connection
+[+113.233s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+113.233s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+113.233s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+113.233s] driver info ControlConnection: Getting first connection
+[+113.235s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+113.235s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+113.236s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+113.236s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+113.238s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+113.238s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+113.238s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+113.238s] driver info ControlConnection: Getting first connection
+[+113.240s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+113.241s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+114.809s] --- cycle 3: database down
+[+114.809s]     client.hosts: Host#4 127.0.0.101:9042 up=false connections=0 reconnectScheduled=true poolClosing=false
+[+114.809s]     replaced    : Host#1 127.0.0.101:9042 up=false connections=0 reconnectScheduled=true poolClosing=false
+[+114.809s]     replaced    : Host#2 127.0.0.101:9042 up=false connections=0 reconnectScheduled=true poolClosing=false
+[+114.809s]     replaced    : Host#3 127.0.0.101:9042 up=true connections=0 reconnectScheduled=false poolClosing=false
+[+114.809s]     ControlConnection host=null connection=null
+[+114.809s]     listeners: 'socketClose' on CC connection=null, 'down' on CC host=null
+[+114.810s]     open TCP sockets to :127.0.0.101:9042 = 0; queries ok=0 failed=28 (last: NoHostAvailableError: All host(s) tried for query failed.)
+[+114.810s]     connection event handlers (nodeTopologyChange) on CC connection=null
+[+114.810s]     ControlConnection reconnect attempts in 15001 ms: 28 => ~3.7 concurrent reconnect loop(s) (expected: 1)
+[+114.810s] ================ cycle 3/3: starting YugabyteDB
+[+114.810s] $ /home/user1/yugabyte/bin/yugabyted start --base_dir=/home/user1/VSCodeProjects/yugabytedb-test/database1
+[+115.232s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+115.233s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+115.234s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+115.234s] driver info ControlConnection: Getting first connection
+[+115.238s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+115.238s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+115.239s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+115.240s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+115.240s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+115.241s] driver info ControlConnection: Getting first connection
+[+115.244s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+115.245s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+115.246s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+115.246s] driver info ControlConnection: Getting first connection
+[+115.250s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+115.251s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+115.253s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+115.253s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+115.254s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+115.255s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+115.255s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+115.255s] driver info ControlConnection: Getting first connection
+[+115.260s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+115.260s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+117.239s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+117.239s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+117.239s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+117.240s] driver info ControlConnection: Getting first connection
+[+117.242s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+117.242s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+117.251s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+117.252s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+117.252s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+117.252s] driver info ControlConnection: Getting first connection
+[+117.254s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+117.254s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+117.254s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+117.255s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+117.255s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+117.255s] driver info ControlConnection: Getting first connection
+[+117.257s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+117.257s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+117.260s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+117.261s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+117.261s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+117.261s] driver info ControlConnection: Getting first connection
+[+117.263s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.0.101:9042: Error: connect ECONNREFUSED 127.0.0.101:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.101',
+  port: 9042
+}. See innerErrors.
+[+117.263s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+119.207s] driver info Host: Re-preparing all queries on host 127.0.0.101:9042 before setting it as UP
+[+119.209s] driver info Host: Re-preparing all queries on host 127.0.0.101:9042 before setting it as UP
+[+119.212s] driver info Host: Re-preparing all queries on host 127.0.0.101:9042 before setting it as UP
+[+119.242s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+119.243s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+119.243s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+119.243s] driver info ControlConnection: Getting first connection
+[+119.255s] driver info ControlConnection: ControlConnection using protocol version 0x4, connected to 127.0.0.101:9042
+[+119.255s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+119.256s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+119.256s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+119.256s] driver info ControlConnection: Getting first connection
+[+119.260s] driver error ControlConnection: ControlConnection failed to retrieve topology and keyspaces information | Connection reference has been lost when reconnecting
+[+119.262s] driver error ControlConnection: ControlConnection failed to acquire a connection | Cannot read properties of null (reading 'endpoint')
+[+119.262s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+119.263s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+119.263s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+119.264s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+119.264s] driver info ControlConnection: Getting first connection
+[+119.265s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+119.265s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+119.265s] driver info ControlConnection: Refreshed contact points: 127.0.0.101:9042
+[+119.266s] driver info ControlConnection: Getting first connection
+[+119.278s] driver info ControlConnection: ControlConnection using protocol version 0x4, connected to 127.0.0.101:9042
+[+119.278s] driver info ControlConnection: ControlConnection using protocol version 0x4, connected to 127.0.0.101:9042
+[+119.279s] driver info ControlConnection: Refreshing local and peers info
+[+119.280s] driver info ControlConnection: Refreshing local and peers info
+[+119.281s] driver info ControlConnection: ControlConnection using protocol version 0x4, connected to 127.0.0.101:9042
+[+119.283s] driver info ControlConnection: Refreshing local and peers info
+[+119.286s] event hostRemove Host#4 127.0.0.101:9042 -> replaced by Host#5; old Host pool closing=false
+[+119.286s] event hostAdd Host#5 127.0.0.101:9042
+[+119.286s] driver info ControlConnection: Adding host 127.0.0.101:9042
+[+119.286s] driver info ControlConnection: Local info retrieved
+[+119.286s] event hostRemove Host#5 127.0.0.101:9042 -> replaced by Host#6; old Host pool closing=false
+[+119.286s] event hostAdd Host#6 127.0.0.101:9042
+[+119.286s] driver info ControlConnection: Adding host 127.0.0.101:9042
+[+119.286s] driver info ControlConnection: Local info retrieved
+[+119.287s] event hostRemove Host#6 127.0.0.101:9042 -> replaced by Host#7; old Host pool closing=false
+[+119.287s] event hostAdd Host#7 127.0.0.101:9042
+[+119.287s] driver info ControlConnection: Adding host 127.0.0.101:9042
+[+119.287s] driver info ControlConnection: Local info retrieved
+[+119.290s] driver info ControlConnection: Peers info retrieved
+[+119.290s] driver info ControlConnection: Peers info retrieved
+[+119.291s] driver info ControlConnection: Peers info retrieved
+[+119.291s] driver info ControlConnection: ControlConnection connected to 127.0.0.101:9042
+[+119.291s] driver info ControlConnection: ControlConnection connected to 127.0.0.101:9042
+[+119.291s] ControlConnection recovered through _initializeConnection() (fallback recovery #4)
+[+119.291s] ControlConnection recovered through _initializeConnection() (fallback recovery #5)
+[+119.291s] driver info ControlConnection: ControlConnection connected to 127.0.0.101:9042
+[+119.291s] driver info ControlConnection: Refreshing local and peers info
+[+119.291s] driver info ControlConnection: ControlConnection connected to 127.0.0.101:9042
+[+119.291s] driver info ControlConnection: Refreshing local and peers info
+[+119.292s] driver info ControlConnection: ControlConnection connected to 127.0.0.101:9042
+[+119.292s] ControlConnection recovered through _initializeConnection() (fallback recovery #6)
+[+119.292s] driver info ControlConnection: ControlConnection connected to 127.0.0.101:9042
+[+119.292s] driver info ControlConnection: Refreshing local and peers info
+[+119.294s] driver info ControlConnection: Local info retrieved
+[+119.294s] driver info ControlConnection: Local info retrieved
+[+119.294s] driver info ControlConnection: Local info retrieved
+[+119.295s] driver info ControlConnection: Peers info retrieved
+[+119.299s] driver info ControlConnection: Peers info retrieved
+[+119.299s] driver info ControlConnection: Peers info retrieved
+[+119.300s] driver info ControlConnection: ControlConnection connected to 127.0.0.101:9042 and up to date
+[+119.302s] driver info ControlConnection: ControlConnection connected to 127.0.0.101:9042 and up to date
+[+119.302s] driver info ControlConnection: ControlConnection connected to 127.0.0.101:9042 and up to date
+[+119.455s] driver info Host: Setting host 127.0.0.101:9042 as UP
+[+119.455s] driver info Host: Setting host 127.0.0.101:9042 as UP
+[+119.456s] driver info Host: Setting host 127.0.0.101:9042 as UP
+[+121.263s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+121.263s] driver info ControlConnection: ControlConnection connected to 127.0.0.101:9042
+[+121.263s] driver info ControlConnection: Refreshing local and peers info
+[+121.266s] driver info ControlConnection: Local info retrieved
+[+121.267s] driver info ControlConnection: Peers info retrieved
+[+121.268s] driver info ControlConnection: ControlConnection connected to 127.0.0.101:9042 and up to date
+[+129.877s] --- cycle 3: database up again (+10000 ms)
+[+129.878s]     client.hosts: Host#7 127.0.0.101:9042 up=true connections=3 reconnectScheduled=false poolClosing=false
+[+129.878s]     replaced    : Host#1 127.0.0.101:9042 up=true connections=1 reconnectScheduled=false poolClosing=false
+[+129.878s]     replaced    : Host#2 127.0.0.101:9042 up=true connections=1 reconnectScheduled=false poolClosing=false
+[+129.878s]     replaced    : Host#3 127.0.0.101:9042 up=true connections=0 reconnectScheduled=false poolClosing=false
+[+129.878s]     replaced    : Host#4 127.0.0.101:9042 up=true connections=1 reconnectScheduled=false poolClosing=false
+[+129.878s]     replaced    : Host#5 127.0.0.101:9042 up=true connections=0 reconnectScheduled=false poolClosing=false
+[+129.878s]     replaced    : Host#6 127.0.0.101:9042 up=true connections=0 reconnectScheduled=false poolClosing=false
+[+129.878s]     ControlConnection host=Host#7 connection=127.0.0.101:9042
+[+129.878s]     listeners: 'socketClose' on CC connection=10, 'down' on CC host=8
+[+129.878s]     open TCP sockets to :127.0.0.101:9042 = 7; queries ok=11 failed=4 (last: NoHostAvailableError: All host(s) tried for query failed.)
+[+129.878s]     connection event handlers (nodeTopologyChange) on CC connection=7
+[+129.878s] ================ client.shutdown()
+[+129.878s] driver info Client: Shutting down
+[+132.879s] --- after client.shutdown()
+[+132.879s]     client.hosts: Host#7 127.0.0.101:9042 up=true connections=0 reconnectScheduled=false poolClosing=true
+[+132.879s]     replaced    : Host#1 127.0.0.101:9042 up=true connections=1 reconnectScheduled=false poolClosing=false
+[+132.879s]     replaced    : Host#2 127.0.0.101:9042 up=true connections=1 reconnectScheduled=false poolClosing=false
+[+132.879s]     replaced    : Host#3 127.0.0.101:9042 up=true connections=0 reconnectScheduled=false poolClosing=false
+[+132.879s]     replaced    : Host#4 127.0.0.101:9042 up=true connections=1 reconnectScheduled=false poolClosing=false
+[+132.879s]     replaced    : Host#5 127.0.0.101:9042 up=true connections=0 reconnectScheduled=false poolClosing=false
+[+132.879s]     replaced    : Host#6 127.0.0.101:9042 up=true connections=0 reconnectScheduled=false poolClosing=false
+[+132.879s]     ControlConnection host=Host#7 connection=127.0.0.101:9042
+[+132.879s]     listeners: 'socketClose' on CC connection=10, 'down' on CC host=8
+[+132.879s]     open TCP sockets to :127.0.0.101:9042 = 6; queries ok=0 failed=0
+[+132.879s]     connection event handlers (nodeTopologyChange) on CC connection=7
+[+132.879s]     process.getActiveResourcesInfo(): ["TTYWrap","TTYWrap","TCPSocketWrap","TCPSocketWrap","TCPSocketWrap","TCPSocketWrap","TCPSocketWrap","TCPSocketWrap","Timeout","Timeout","Timeout","Timeout","Timeout","Timeout","Timeout","Timeout","Timeout"]
+
+SUMMARY, stock driver (baseline socketClose listeners=2, down listeners=2, event handlers=1)
+┌─────────┬───────┬───────┬──────────────────┬────────────────────┬──────────────┬──────────────┬─────────────┬──────┬───────────────┬─────────┬────────────┐
+│ (index) │ cycle │ loops │ fallbackAttempts │ fallbackRecoveries │ hostReplaced │ aliveOrphans │ socketClose │ down │ eventHandlers │ sockets │ recoveryMs │
+├─────────┼───────┼───────┼──────────────────┼────────────────────┼──────────────┼──────────────┼─────────────┼──────┼───────────────┼─────────┼────────────┤
+│ 0       │ 1     │ 0.9   │ 17               │ 1                  │ true         │ 1            │ 3           │ 3    │ 2             │ 2       │ 2004       │
+│ 1       │ 2     │ 1.9   │ 34               │ 2                  │ true         │ 2            │ 6           │ 5    │ 4             │ 4       │ 2002       │
+│ 2       │ 3     │ 3.7   │ 68               │ 3                  │ true         │ 3            │ 10          │ 8    │ 7             │ 7       │ 2003       │
+└─────────┴───────┴───────┴──────────────────┴────────────────────┴──────────────┴──────────────┴─────────────┴──────┴───────────────┴─────────┴────────────┘
+REPRODUCED  Host object replaced on reconnect; old Host pool not shut down (keeps reconnecting/connected)
+REPRODUCED  client.shutdown() leaves sockets/pools of replaced Hosts open
+REPRODUCED  ControlConnection health listeners registered more than once
+REPRODUCED  ControlConnection connection event handlers (topology/status/schema) registered more than once
+REPRODUCED  More than one concurrent ControlConnection reconnect loop
+not seen    ControlConnection._refresh() rejected (error discarded or unhandled)
+not seen    Client did not recover within 120 s after YugabyteDB restarted
+not seen    ControlConnection has no connection and no reconnect scheduled after recovery (defect C signature)
+[+132.890s] results: /home/user1/VSCodeProjects/yugabytedb-test/results/results-stock.md (+ results-stock.json), log: /home/user1/VSCodeProjects/yugabytedb-test/results/results-stock.console-output.log
+[+142.891s] !! process still alive 10 s after client.shutdown(); active resources: ["TTYWrap","TTYWrap","TCPSocketWrap","TCPSocketWrap","TCPSocketWrap","TCPSocketWrap","TCPSocketWrap","TCPSocketWrap","Timeout","Timeout","Timeout","Timeout","Timeout","Timeout","Timeout","Timeout","Timeout"]
+REPRODUCED  Process does not exit by itself after client.shutdown() (still alive after 10 s)
