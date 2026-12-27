@@ -19,7 +19,7 @@ cassandra-driver 4.10.0 clients don't recover after an all-hosts-down outage (Yu
 | Local install | <https://download.yugabyte.com/local#linux>, provides the `~/yugabyte/bin/yugabyted` command used by `test.ts`, `start-db.ts` and `stop-db.ts` |
 | OS | Linux |
 
-## Production symptom (where the issue came from)
+## Production symptom - where the issue came from
 
 - A long-running Node.js service uses `cassandra.Client` against a 2-node YugabyteDB cluster
   (`192.168.25.47`, `192.168.25.48`).
@@ -59,7 +59,7 @@ new Client({
 
 The Client uses the `test` keyspace to create key-value records in the `kv` database table.
 
-## Terms: pools and the control connection
+## Project terms
 
 | Term | Meaning in cassandra-driver 4.10.0 |
 |---|---|
