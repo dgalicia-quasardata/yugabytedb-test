@@ -7,8 +7,8 @@
     "gitDescribe": null,
     "gitCommits": []
   },
-  "startedAt": "2026-12-27T08:01:12.096Z",
-  "durationS": 142.9,
+  "startedAt": "2026-12-28T20:20:17.991Z",
+  "durationS": 109.3,
   "status": "6 of 9 issues REPRODUCED",
   "exitCode": 1,
   "fatal": null,
@@ -56,8 +56,8 @@
   "cycles": [
     {
       "cycle": 1,
-      "reconnectLoops": 0.9,
-      "fallbackAttempts": 17,
+      "reconnectLoops": 1.1,
+      "fallbackAttempts": 11,
       "fallbackRecoveries": 1,
       "hostReplaced": true,
       "socketCloseListeners": 3,
@@ -65,16 +65,16 @@
       "eventListeners": 2,
       "aliveOrphans": 1,
       "sockets": 2,
-      "logLine": 268,
+      "logLine": 190,
       "queriesRecovered": true,
-      "recoveryMs": 2004,
-      "downLogLine": 213,
+      "recoveryMs": 1002,
+      "downLogLine": 148,
       "controlConnectionLost": false
     },
     {
       "cycle": 2,
-      "reconnectLoops": 1.9,
-      "fallbackAttempts": 34,
+      "reconnectLoops": 2.1,
+      "fallbackAttempts": 22,
       "fallbackRecoveries": 2,
       "hostReplaced": true,
       "socketCloseListeners": 6,
@@ -82,16 +82,16 @@
       "eventListeners": 4,
       "aliveOrphans": 2,
       "sockets": 4,
-      "logLine": 748,
+      "logLine": 514,
       "queriesRecovered": true,
-      "recoveryMs": 2002,
-      "downLogLine": 646,
+      "recoveryMs": 1002,
+      "downLogLine": 438,
       "controlConnectionLost": false
     },
     {
       "cycle": 3,
-      "reconnectLoops": 3.7,
-      "fallbackAttempts": 68,
+      "reconnectLoops": 4.3,
+      "fallbackAttempts": 48,
       "fallbackRecoveries": 3,
       "hostReplaced": true,
       "socketCloseListeners": 10,
@@ -99,10 +99,10 @@
       "eventListeners": 7,
       "aliveOrphans": 3,
       "sockets": 7,
-      "logLine": 1685,
+      "logLine": 1191,
       "queriesRecovered": true,
-      "recoveryMs": 2003,
-      "downLogLine": 1495,
+      "recoveryMs": 3005,
+      "downLogLine": 1001,
       "controlConnectionLost": false
     }
   ],
@@ -120,7 +120,7 @@
     "eventListeners": 7,
     "aliveOrphans": 3,
     "sockets": 6,
-    "logLine": 1699
+    "logLine": 1205
   },
   "refreshErrors": [],
   "resultsFile": "results-stock.md",

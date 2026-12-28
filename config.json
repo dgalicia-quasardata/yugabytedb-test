@@ -2,7 +2,7 @@
     "servers": [
         {
             "yugabyted_path": "~/yugabyte/bin/yugabyted",
-            "advertise_address": "127.0.0.101",
+            "advertise_address": "127.0.1.1",
             "port": 9042,
             "base_dir": "./database1"
         }

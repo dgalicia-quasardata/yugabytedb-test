@@ -1,8 +1,8 @@
 # cassandra-driver ControlConnection reconnect test: results (stock driver)
 
 - Driver: stock 4.10.0, unmodified npm package
-- Started: 2026-12-27T08:01:12.096Z
-- Duration: 142.9 s
+- Started: 2026-12-28T20:20:17.991Z
+- Duration: 109.3 s
 - Status: **6 of 9 issues REPRODUCED**
 - Full log: [results-stock.console-output.log](results-stock.console-output.log) (`Lnnn` links below point to lines in this log)
 
@@ -24,7 +24,7 @@
 
 Exit code: 1 (at least one issue reproduced)
 
-**Process still alive 10 s after client.shutdown()**, forced exit ([L1730](results-stock.console-output.log#L1730)). Active resources: `["TTYWrap","TTYWrap","TCPSocketWrap","TCPSocketWrap","TCPSocketWrap","TCPSocketWrap","TCPSocketWrap","TCPSocketWrap","Timeout","Timeout","Timeout","Timeout","Timeout","Timeout","Timeout","Timeout","Timeout"]`
+**Process still alive 10 s after client.shutdown()**, forced exit ([L1236](results-stock.console-output.log#L1236)). Active resources: `["TTYWrap","TTYWrap","TCPSocketWrap","TCPSocketWrap","TCPSocketWrap","TCPSocketWrap","TCPSocketWrap","TCPSocketWrap","Timeout","Timeout","Timeout","Timeout","Timeout","Timeout","Timeout","Timeout","Timeout"]`
 
 ## Cycles
 
@@ -32,16 +32,16 @@ Exit code: 1 (at least one issue reproduced)
 
 | Cycle | Reconnect loops (expected 1) | Fallback attempts | Fallback recoveries | Host replaced | Alive replaced Hosts | 'socketClose' listeners | 'down' listeners | Event handlers | Open sockets | Recovered after | Log (down / up) |
 | ---: | ---: | ---: | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| 1 | 0.9 | 17 | 1 | yes | 1 | 3 | 3 | 2 | 2 | 2004 ms | [L213](results-stock.console-output.log#L213) / [L268](results-stock.console-output.log#L268) |
-| 2 | 1.9 | 34 | 2 | yes | 2 | 6 | 5 | 4 | 4 | 2002 ms | [L646](results-stock.console-output.log#L646) / [L748](results-stock.console-output.log#L748) |
-| 3 | 3.7 | 68 | 3 | yes | 3 | 10 | 8 | 7 | 7 | 2003 ms | [L1495](results-stock.console-output.log#L1495) / [L1685](results-stock.console-output.log#L1685) |
+| 1 | 1.1 | 11 | 1 | yes | 1 | 3 | 3 | 2 | 2 | 1002 ms | [L148](results-stock.console-output.log#L148) / [L190](results-stock.console-output.log#L190) |
+| 2 | 2.1 | 22 | 2 | yes | 2 | 6 | 5 | 4 | 4 | 1002 ms | [L438](results-stock.console-output.log#L438) / [L514](results-stock.console-output.log#L514) |
+| 3 | 4.3 | 48 | 3 | yes | 3 | 10 | 8 | 7 | 7 | 3005 ms | [L1001](results-stock.console-output.log#L1001) / [L1191](results-stock.console-output.log#L1191) |
 
 ## Snapshots
 
 | Snapshot | 'socketClose' listeners | 'down' listeners | Event handlers | Alive replaced Hosts | Open sockets | Log |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | baseline (connected) | 2 | 2 | 1 | 0 | 1 | [L20](results-stock.console-output.log#L20) |
-| after client.shutdown() | 10 | 8 | 7 | 3 | 6 | [L1699](results-stock.console-output.log#L1699) |
+| after client.shutdown() | 10 | 8 | 7 | 3 | 6 | [L1205](results-stock.console-output.log#L1205) |
 
 ## ControlConnection._refresh() rejections / unhandled rejections
 

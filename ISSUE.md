@@ -15,7 +15,7 @@ cassandra-driver 4.10.0 clients don't recover after an all-hosts-down outage (Yu
 | Item | Value |
 |---|---|
 | Driver | `cassandra-driver` **4.10.0** (Apache Cassandra Node.js Driver) |
-| Database | YugabyteDB YCQL (Cassandra-compatible API), port 9042; single node at `127.0.0.101` (`config.json`) |
+| Database | YugabyteDB YCQL (Cassandra-compatible API), port 9042; single node at `127.0.1.1` (`config.json`) |
 | Local install | <https://download.yugabyte.com/local#linux>, provides the `~/yugabyte/bin/yugabyted` command used by `test.ts`, `start-db.ts` and `stop-db.ts` |
 | OS | Linux |
 
@@ -50,7 +50,7 @@ The database Client in `test.ts` uses the following options:
 
 ```js
 new Client({
-  contactPoints: ['127.0.0.101:9042'],          // from config.json
+  contactPoints: ['127.0.1.1:9042'],          // from config.json
   localDataCenter: local.data_center,           // read from system.local ("datacenter1")
   policies: { reconnection: new policies.reconnection.ConstantReconnectionPolicy(2000) },
   rePrepareOnUp: true                           // REPREPARE_ON_UP; false is a control run
@@ -63,7 +63,7 @@ The Client uses the `test` keyspace to create key-value records in a `kv` databa
 
 | Term | Meaning in cassandra-driver 4.10.0 |
 |---|---|
-| Contact point | An `address:port` from `contactPoints` (`127.0.0.101:9042` here). Used to create the first Hosts and again when the fallback path re-resolves contact points. |
+| Contact point | An `address:port` from `contactPoints` (`127.0.1.1:9042` here). Used to create the first Hosts and again when the fallback path re-resolves contact points. |
 | Host | The driver's object for one cluster node (`Host`). Stored in `client.hosts`, a `HostMap` keyed by address. It has an `isUp()` state and owns exactly one connection pool. |
 | Connection | One socket to a node, managed by the `Connection` class. Queries and the control connection both use connections. |
 | Host pool | `HostConnectionPool`, available as `host.pool`. The connections the driver keeps open to one Host. It reconnects on its own schedule (the reconnection policy, 2000 ms here), and when a new connection opens it marks the Host UP (`setUp()`). Each Host has its own pool and its own retry timer. |
@@ -155,7 +155,7 @@ the driver takes the fallback path. If a pool reconnects first, the normal path 
 - **Believed, not verified:** YugabyteDB's `system.peers` only lists **live** tservers. If so, a refresh
   while one node is still down drops that node.
 - Needs a 2–3 node local cluster. `config.multi_node.json` / `start-db.ts` already set this up
-  (`yugabyted start --advertise_address=127.0.0.10N --join=127.0.0.101 --base_dir=./databaseN`).
+  (`yugabyted start --advertise_address=127.0.1.N --join=127.0.1.1 --base_dir=./databaseN`).
 
 ### Defect B2: connection event handlers registered twice (verified in code)
 
@@ -271,11 +271,11 @@ Afterwards, run the following commands in the yugabytedb-test folder:
 
 ```
 npm install
-npm run start-db
+npm run db:start
 npm run test:stock
 npm run setup-patched-driver
 npm run test:patched
-npm run stop-db
+npm run db:stop
 ```
 
 Stock driver results are written to `results/results-stock.md`, `results/results-stock.json` and `results/results-stock.console-output.log`.
@@ -320,7 +320,7 @@ The `config.json` file has the following structure:
     "servers": [
         {
             "yugabyted_path": "~/yugabyte/bin/yugabyted",
-            "advertise_address": "127.0.0.101",
+            "advertise_address": "127.0.1.1",
             "port": 9042,
             "base_dir": "./database1"
         }
@@ -354,12 +354,12 @@ The server parameters are shown below:
 
 ## Known limitations
 
-- Single node (`config.json`, one server at `127.0.0.101`): A and B are timing dependent. In the stock run
+- Single node (`config.json`, one server at `127.0.1.1`): A and B are timing dependent. In the stock run
   (`results/results-stock.md`, 3 cycles), 7 fallback recoveries happened (1, 2 and 4 per cycle). Defects A, B, B2 and
   the shutdown leak were reproduced, and 2 or more concurrent reconnect loops were seen. C was not seen.
   The host pool still wins most races, so the fallback is taken only some of the time. D needs fault injection.
   E needs several nodes.
-- `config.multi_node.json` lists three nodes (`127.0.0.101`–`103`). `start-db.ts` starts the extra nodes with
+- `config.multi_node.json` lists three nodes (`127.0.1.1`–`3`). `start-db.ts` starts the extra nodes with
   `--join` from the first node. `test.ts` reads only `config.json`, so the multi-node config is not used for
   the repro yet. Use it to test E.
 - If no cycle goes through the fallback path, the script prints a NOTE and exits `3` (inconclusive) instead of

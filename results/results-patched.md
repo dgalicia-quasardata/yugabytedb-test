@@ -1,8 +1,8 @@
 # cassandra-driver ControlConnection reconnect test: results (patched driver)
 
-- Driver: patched 4.10.0 (v4.10.0-4-ga601294), **modified driver** (see Driver below)
-- Started: 2026-12-27T07:11:41.751Z
-- Duration: 127.6 s
+- Driver: patched 4.10.0 (v4.10.0-4-ga67db06), **modified driver** (see Driver below)
+- Started: 2026-12-28T20:25:20.521Z
+- Duration: 99.2 s
 - Status: **fix holds: no issue reproduced in 3 fallback recoveries**
 - Full log: [results-patched.console-output.log](results-patched.console-output.log) (`Lnnn` links below point to lines in this log)
 
@@ -32,16 +32,16 @@ Process exited on its own after client.shutdown().
 
 | Cycle | Reconnect loops (expected 1) | Fallback attempts | Fallback recoveries | Host replaced | Alive replaced Hosts | 'socketClose' listeners | 'down' listeners | Event handlers | Open sockets | Recovered after | Log (down / up) |
 | ---: | ---: | ---: | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| 1 | 0.9 | 13 | 1 | no | 0 | 2 | 2 | 1 | 2 | 4007 ms | [L152](results-patched.console-output.log#L152) / [L215](results-patched.console-output.log#L215) |
-| 2 | 0.9 | 17 | 1 | no | 0 | 2 | 2 | 1 | 2 | 2002 ms | [L408](results-patched.console-output.log#L408) / [L458](results-patched.console-output.log#L458) |
-| 3 | 0.9 | 18 | 1 | no | 0 | 2 | 2 | 1 | 2 | 4008 ms | [L651](results-patched.console-output.log#L651) / [L714](results-patched.console-output.log#L714) |
+| 1 | 1.1 | 11 | 1 | no | 0 | 2 | 2 | 1 | 2 | 1003 ms | [L152](results-patched.console-output.log#L152) / [L189](results-patched.console-output.log#L189) |
+| 2 | 1.1 | 12 | 1 | no | 0 | 2 | 2 | 1 | 2 | 3004 ms | [L320](results-patched.console-output.log#L320) / [L370](results-patched.console-output.log#L370) |
+| 3 | 1.1 | 11 | 1 | no | 0 | 2 | 2 | 1 | 2 | 1003 ms | [L498](results-patched.console-output.log#L498) / [L535](results-patched.console-output.log#L535) |
 
 ## Snapshots
 
 | Snapshot | 'socketClose' listeners | 'down' listeners | Event handlers | Alive replaced Hosts | Open sockets | Log |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | baseline (connected) | 2 | 2 | 1 | 0 | 1 | [L24](results-patched.console-output.log#L24) |
-| after client.shutdown() | 2 | 2 | 1 | 0 | 0 | [L722](results-patched.console-output.log#L722) |
+| after client.shutdown() | 2 | 2 | 1 | 0 | 0 | [L543](results-patched.console-output.log#L543) |
 
 ## ControlConnection._refresh() rejections / unhandled rejections
 
@@ -52,13 +52,13 @@ None.
 - Variant: patched
 - Directory: `/home/user1/VSCodeProjects/yugabytedb-test/vendor/cassandra-nodejs-driver`
 - Version: 4.10.0
-- Git: `v4.10.0-4-ga601294`
+- Git: `v4.10.0-4-ga67db06`
 - Changes on top of v4.10.0:
 
-  - `a601294 ControlConnection: close the connection when _initializeConnection() setup fails`
-  - `e0e13cf ControlConnection: run one _refresh() at a time and always reschedule on failure`
-  - `3677294 ControlConnection: register health listeners and connection events once per reconnection`
-  - `de19db5 ControlConnection: reuse the existing Host when reconnecting through _initializeConnection`
+  - `a67db06 ControlConnection: close the connection when _initializeConnection() setup fails`
+  - `3e29a3a ControlConnection: run one _refresh() at a time and always reschedule on failure`
+  - `36751a9 ControlConnection: register health listeners and connection events once per reconnection`
+  - `e12b7c6 ControlConnection: reuse the existing Host when reconnecting through _initializeConnection`
 
 ## Environment
 
@@ -66,7 +66,7 @@ None.
 | --- | --- |
 | Node.js | v24.18.0 |
 | OS | Linux 6.19.3-edge-rockchip64 |
-| cassandra-driver | 4.10.0 (v4.10.0-4-ga601294) |
+| cassandra-driver | 4.10.0 (v4.10.0-4-ga67db06) |
 | Driver variant | patched |
 | Driver directory | /home/user1/VSCodeProjects/yugabytedb-test/vendor/cassandra-nodejs-driver |
 | Contact point | 127.0.0.101:9042 |

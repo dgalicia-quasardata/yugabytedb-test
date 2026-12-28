@@ -20,20 +20,11 @@ import * as os from 'os'
 import * as path from 'path'
 import { promisify, stripVTControlCharacters } from 'util'
 import type { Check, CycleResult, DriverInfo, DriverVariant, ResultsJson, Snapshot } from './types'
-import config from './config.json'
+import { loadConfig, startClusterAsync, stopClusterAsync } from './lib/yugabyted'
 
-const contactPoints = config.servers.map(server => server.advertise_address + ':' + server.port)
-
-function resolvePath(p: string): string {
-  if (p === '~') return os.homedir()
-  if (p.startsWith('~/') || p.startsWith('~\\')) return path.join(os.homedir(), p.slice(2))
-  return path.resolve(p)
-}
-
-for (const server of config.servers) {
-  server.base_dir = resolvePath(server.base_dir)
-  server.yugabyted_path = resolvePath(server.yugabyted_path)
-}
+// loadConfig() expands "~" and resolves base_dir; the returned copies can be used directly.
+const servers = loadConfig(__dirname)
+const contactPoints = servers.map(server => server.advertise_address + ':' + server.port)
 
 const run = promisify(execFile)
 
@@ -110,9 +101,9 @@ function tee(stream: NodeJS.WriteStream) {
 tee(process.stdout)
 tee(process.stderr)
 
-const ids = new WeakMap<Host, number>()
-let nextId = 1
-const hid = (h: Host) => { if (!ids.has(h)) ids.set(h, nextId++); return 'Host#' + ids.get(h) }
+const hostIds = new WeakMap<Host, number>()
+let nextHostId = 1
+const hostId = (h: Host) => { if (!hostIds.has(h)) hostIds.set(h, nextHostId++); return 'Host#' + hostIds.get(h) }
 
 let driver: typeof Cassandra
 let client: Client
@@ -152,7 +143,7 @@ interface Report {
   fatal?: string
   fatalLogLine?: number
 }
-const yugabytedCommands = config.servers.map(server => {
+const yugabytedCommands = servers.map(server => {
   const YB_ARGS = server.base_dir ? ['--base_dir=' + server.base_dir] : []
   return [server.base_dir, ...YB_ARGS].join(' ')
 })
@@ -320,37 +311,13 @@ function writeResults(exitCode?: number) {
 }
 process.on('exit', (code: number) => writeResults(code))
 
-async function yb(cmd: 'start' | 'stop', serverNumber = -1) {
-  for (let n = 0; n < config.servers.length; n++) {
-    const server = config.servers[n];
-
-    if ((serverNumber == -1) || (serverNumber == n)) {
-      const YUGABYTED = server.yugabyted_path
-      const YB_ARGS = server.base_dir ? ['--base_dir=' + server.base_dir] : []
-      const HOST = server.advertise_address
-      const PORT = server.port
-
-      log('$ ' + [YUGABYTED, cmd, ...YB_ARGS].join(' '))
-
-      try {
-        const { stdout } = await run(YUGABYTED, [cmd, ...YB_ARGS], { timeout: 180000 })
-        if (VERBOSE) console.log(stdout)
-      } catch (err) {
-        const e = err as Error & { stderr?: string }
-        log('yugabyted ' + cmd + ' failed:', e.stderr || e.message)
-        throw err
-      }
-    }
-  }
-}
-
 const isAlive = (h: Host) => {
   const pool = poolOf(h)
   return !pool.isClosing() && (pool.connections.length > 0 || pool.hasScheduledNewConnection())
 }
 const poolInfo = (h: Host) => {
   const pool = poolOf(h)
-  return `${hid(h)} ${h.address} up=${h.isUp()} connections=${pool.connections.length} ` +
+  return `${hostId(h)} ${h.address} up=${h.isUp()} connections=${pool.connections.length} ` +
     `reconnectScheduled=${pool.hasScheduledNewConnection()} poolClosing=${pool.isClosing()}`
 }
 
@@ -376,7 +343,7 @@ function snapshot(label: string): Snapshot {
   log('--- ' + label)
   for (const h of client.hosts.values()) log('    client.hosts: ' + poolInfo(h))
   for (const h of orphans) log('    replaced    : ' + poolInfo(h))
-  log(`    ControlConnection host=${cc.host ? hid(cc.host) : 'null'} ` +
+  log(`    ControlConnection host=${cc.host ? hostId(cc.host) : 'null'} ` +
     `connection=${cc.connection ? cc.connection.endpointFriendlyName : 'null'}`)
   log(`    listeners: 'socketClose' on CC connection=${s.socketCloseListeners}, 'down' on CC host=${s.downListeners}`)
   log(`    open TCP sockets to :${contactPoints.join(", ")} = ${s.sockets}; queries ok=${queries.ok} failed=${queries.fail}` +
@@ -397,14 +364,14 @@ function instrument(c: Client) {
     if (!VERBOSE && !['ControlConnection', 'Host', 'Client'].includes(className)) return
     log(`driver ${level} ${className}: ${message}` + (info instanceof Error ? ' | ' + info.message : ''))
   })
-  c.on('hostAdd', (h: Host) => log(`event hostAdd ${hid(h)} ${h.address}`))
-  c.on('hostUp', (h: Host) => log(`event hostUp ${hid(h)} ${h.address}`))
-  c.on('hostDown', (h: Host) => log(`event hostDown ${hid(h)} ${h.address}`))
+  c.on('hostAdd', (h: Host) => log(`event hostAdd ${hostId(h)} ${h.address}`))
+  c.on('hostUp', (h: Host) => log(`event hostUp ${hostId(h)} ${h.address}`))
+  c.on('hostDown', (h: Host) => log(`event hostDown ${hostId(h)} ${h.address}`))
   c.on('hostRemove', (h: Host) => {
     const current: Host | undefined = c.hosts.get(h.address)
     const replaced = current !== undefined && current !== h
-    log(`event hostRemove ${hid(h)} ${h.address}` +
-      (replaced ? ` -> replaced by ${hid(current)}; old Host pool closing=${poolOf(h).isClosing()}` : ''))
+    log(`event hostRemove ${hostId(h)} ${h.address}` +
+      (replaced ? ` -> replaced by ${hostId(current)}; old Host pool closing=${poolOf(h).isClosing()}` : ''))
     if (replaced) orphans.push(h)
   })
 
@@ -483,7 +450,7 @@ async function main() {
   }
   const { Client, policies } = driver
 
-  for (const server of config.servers) {
+  for (const server of servers) {
     const YUGABYTED = server.yugabyted_path
     const YB_ARGS = server.base_dir ? ['--base_dir=' + server.base_dir] : []
 
@@ -547,7 +514,7 @@ async function main() {
     const orphansBefore = orphans.length
     const fallbackBefore = fallbackCount
     const recoveriesBefore = fallbackRecoveries
-    await yb('stop')
+    stopClusterAsync(servers)
     await sleep(2000)
     const from = Date.now()
     await sleep(OUTAGE_MS)
@@ -559,7 +526,7 @@ async function main() {
       `=> ~${loops.toFixed(1)} concurrent reconnect loop(s) (expected: 1)`)
 
     log(`================ cycle ${cycle}/${CYCLES}: starting YugabyteDB`)
-    await yb('start')
+    await startClusterAsync(servers)
     const recoveryMs = await waitForQueries(select, 120000)
     const recovered = recoveryMs !== null
     const reconnectLogsBeforeSettle = reconnectLogTimes.length

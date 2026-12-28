@@ -8,8 +8,8 @@
     "test:stock": "DRIVER=stock tsx test.ts",
     "test:patched": "DRIVER=patched tsx test.ts",
     "setup-patched-driver": "bash setup-patched-driver.sh --force",
-    "start-db": "tsx start-db.ts",
-    "stop-db": "tsx stop-db.ts",
+    "db:start": "tsx start-db.ts",
+    "db:stop": "tsx stop-db.ts",
     "typecheck": "tsc --noEmit",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
